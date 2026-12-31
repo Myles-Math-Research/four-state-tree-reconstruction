@@ -1,0 +1,736 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\hypersetup{pdftitle={Complementary One-Bit Reports on Four-State Broadcast Trees},pdfauthor={}}
+\ShortHeadings{Complementary One-Bit Reports on Broadcast Trees}{}
+\firstpageno{1}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\title{Complementary One-Bit Reports\\on Four-State Broadcast Trees}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Two fair coins travel together down a tree. Each edge copies the pair or redraws both coins. To infer whether the root coins agree, should every leaf report agreement? We prove that whenever complete observations retain information and direct agreement reports lose it, a balanced, predetermined division of the leaves between the two coins retains information. The result holds on deterministic locally finite trees with arbitrary edge strengths. Each group by itself is independent of the target. At finite depth, if the strongest path carries at most half the normalized four-state capacity, the best balanced advantage is at least a constant times that capacity. A uniformly random balanced assignment meets this order with probability tending to one when the strongest path contributes a vanishing fraction of capacity. The linear guarantee is sharp. Six terminals are necessary and sufficient for a strict improvement over optimal direct reporting. With complete observations the advantage has order equal to the square root of capacity. On an explicit asymmetric binary tree, a fixed parity rule attains the complete-observation rate across a window where direct reports fail. The proof combines a moment estimate for rank-deficient observations with a decomposition along one path. The capacity-based lower bounds are self-contained. The upper bound for complete observations uses an existing computer-assisted moment inequality.
+\end{abstract}
+\begin{keywords}
+broadcasting on trees, reconstruction, Potts model, nonlinear capacity, distributed inference
+\end{keywords}
+
+\section{Introduction}
+
+Suppose two leaves have different parents but much of their ancestry in common. Each leaf can answer one yes-or-no question. Asking both for the desired fact seems natural. Yet asking one about each of two hidden features can preserve the desired fact much farther down the tree. The distinction concerns what the observations jointly reveal about their common sources.
+
+Here is a small example in which the immediate comparison goes the other way. Two children independently copy their parent's pair of signs with probability $\lambda$ and otherwise redraw it uniformly. If both report the product, the optimal probability of guessing the parent's product is $(1+\lambda)/2$. Two disagreeing votes cancel. If one reports the first sign and the other reports the second, the probability is $(1+\lambda^2)/2$. The second protocol must get both edges right to transmit a signal. The first strict reversal is possible with six terminals. In the example of Section~\ref{sec:six}, two weak witnesses sometimes disagree with a stronger one. By recovering both coins for each witness we can tell whether the two weak witnesses agree on the full state or just on its product. This distinction resolves ties that direct reports cannot break.
+
+\subsection{Experiments and notation}
+
+Fix a deterministic, locally finite rooted tree. At the root $o$ let $U,V$ be independent uniform signs. On edge $e$, independently copy the entire pair with probability $\lambda_e\in[0,1]$ and otherwise draw two fresh independent uniform signs. We write $U_v,V_v$ for the pair at $v$ and $X_v=U_vV_v$. The target is $X_o$, also denoted $X$. The decoder knows the tree, the parameters and the positions of the reports. It knows the realized assignment, including any random design once drawn. It never sees a copy indicator or an internal state. All observations come from a single level. We can equivalently work with a finite tree with a specified terminal antichain, pruning all branches that miss it.
+
+For a uniform sign $Y$ and observation $O$, the optimal success probability is
+\[
+ \tfrac12+\tfrac12\,\E\abs{\E[Y\mid O]}.
+\]
+We call the second term the advantage. We use the following notation, with subscript $n$ for a level when needed.
+\begin{itemize}
+\item $F$ uses both signs at every terminal. $G$ is the optimal probability of guessing the whole pair from these observations, less $1/4$.
+\item $D$ uses the product at every terminal.
+\item $B$ is the maximum advantage over deterministic assignments of one question, $U_v$ or $V_v$, per terminal. The two group sizes differ by at most one. The assignment can depend on the tree, parameters and level and must be fixed before any outcomes are seen.
+\end{itemize}
+In particular, $D$ and $B$ have the same bit budget. Their joint report distributions can differ. In any fixed assignment, flipping the second coin globally preserves all first-coin reports and reverses $X$. Thus even the entire first group is independent of the target. The same holds for the other group.
+
+Let $r=\max_\ell\prod_{e\in[o,\ell]}\lambda_e^2$, with maximum zero for no terminals. We use two normalized capacities $C_d$ for $d=1,2$. Give observed terminals value one and empty branches value zero. At any other vertex set
+\begin{equation}\label{eq:cap}
+ x_i=\lambda_i^2 C_{d,i},\qquad
+ S_d=\sum_i\frac{x_i}{(1-x_i^d)^{1/d}},\qquad
+ C_d=\frac{S_d}{(1+S_d^d)^{1/d}} .
+\end{equation}
+A unit input makes the output one. Unless specified, $C=C_2$ at the root. The subscript here is the power in the path energy. In the usual nonlinear-capacity terminology $C_2$ corresponds to cubic capacity. All comparisons $\lesssim$ and $\asymp$ are by positive absolute constants unless a dependence is indicated.
+
+\subsection{Results}
+
+\begin{theorem}[Balanced reports]\label{th:main}
+At every finite frontier,
+\begin{equation}\label{eq:main}
+ D\asymp\sqrt{C_1},\qquad F\asymp G\asymp\sqrt C,\qquad
+ c\sqrt{C(C-r)}\le B\le F
+\end{equation}
+for an absolute $c>0$. The estimate for $F$ holds for every fixed balanced binary partition of the four states. Under $2r\le C$ the least possible order of $B$ is $C$, and the largest possible order is $\sqrt C$ as $C$ tends to zero.
+
+On any fixed infinite tree with $r_n\to0$, balanced reports have positive limiting lower advantage if and only if complete observations do. In particular this holds whenever $D_n\to0$.
+\end{theorem}
+
+A good assignment need not be found by searching over all balanced assignments. Consider a uniformly random balanced assignment, fixed before observing the spins. Denote its advantage with optimal decoding by $B_{\rm rnd}$. The assignment law uses only the number of terminals.
+
+\begin{theorem}[Random assignments]\label{th:random}
+For absolute constants $c_0,p_0>0$,
+\[
+ \Prb\{B_{\rm rnd}\ge c_0\sqrt{C(C-r)}\}\ge p_0 .
+\]
+Set $K_0=5120000000000$ and $c_*=(4\sqrt{16000}\,K_0)^{-1}$. For $C>0$,
+\begin{equation}\label{eq:random}
+ \Prb\{B_{\rm rnd}< c_* C/32\}\le 1408r/C.
+\end{equation}
+In particular one fixed linear bound holds with probability tending to one when $r/C\to0$. The condition $2r\le C$ alone does not imply this high-probability conclusion.
+\end{theorem}
+
+\begin{theorem}[A reliable path]\label{th:ray}
+Choose a path to a terminal and let $L$ be the product of its copy probabilities. For each branch leaving this path take its local $C_2$ multiplied by the square of the departing edge's copy probability. Write $S$ for their sum, with no discount along the chosen path. Then
+\begin{equation}\label{eq:ray}
+ L^2\min(1,S)\lesssim B^2\lesssim\min(1,S).
+\end{equation}
+If $\lim r_n>0$, there is a ray with $L_n$ bounded away from zero. Along any such ray $\liminf B_n>0$ is equivalent to $\liminf S_n>0$.
+\end{theorem}
+
+Theorems~\ref{th:main} and~\ref{th:ray} cover all possibilities on a fixed tree. The sequence $B_n$ need not be monotone. Even if a level is more informative under complete observation, its allowable one-bit experiments can be less useful.
+
+\begin{theorem}[A specified assignment]\label{th:family}
+On a full binary tree index successive splits by $k=4,5,\ldots,n$. For $0\le\theta\le2$ let the squared copy probabilities to the left and right be
+\begin{equation}\label{eq:edges}
+ a_k=1-1/k,\qquad b_k=(1+\theta/\log k)/k .
+\end{equation}
+All logarithms are natural. Let $J_n$ denote the advantage when an even number of right turns means report $U$ and an odd number means report $V$. Write
+\[
+ H_\beta(n)=1+\int_3^n \frac{dt}{t(\log t)^\beta}.
+\]
+With $n$ now the last split index, uniformly in this parameter range,
+\begin{equation}\label{eq:rates}
+ D_n\asymp H_\theta(n)^{-1/2},\qquad
+ J_n\asymp B_n\asymp F_n\asymp G_n\asymp H_{2\theta}(n)^{-1/4}.
+\end{equation}
+Consequently, $J_n$ has positive limiting lower advantage precisely for $\theta>1/2$, and $D_n$ does precisely for $\theta>1$. At their respective critical points their orders are $(\log\log n)^{-1/4}$ and $(\log\log n)^{-1/2}$. For every fixed $\theta\le1$, $J_n/D_n\to\infty$. Moreover, at $n\ge36$ a uniform balanced assignment attains the full order in~\eqref{eq:rates} except with probability at most $2^{-\lfloor n/9\rfloor-3}$, with a uniform comparison constant. There are other full binary trees, even with all probabilities strictly between zero and one, on which $D_n\to0$ and $\liminf B_n>0$ but the same parity rule fails on every other level asymptotically.
+\end{theorem}
+
+\subsection{Relation to earlier work}
+
+Binary broadcasting and its relation to the Ising model and electrical networks go back to work including \citet{ekps}. \citet[Theorem 2.1]{pp} developed nonlinear capacity criteria for critical Ising models. A common projection at every site, as in fuzzy transformations \citep{kr}, is different from a position-dependent assignment. Robust reconstruction for a fixed transition matrix on the strict sides of the branching-number threshold \citep[Theorem 3.3 and Proposition 3.4]{jm} does not settle our variable-channel question.
+
+For four states, \citet[Proposition 3.2]{threshold} established a moment saving for a closed class of symmetric posterior laws. Their companion paper \citep{capacity} treats capacity for fixed channels. \citet{long} considered heterogeneous channels, including a weighted necessity result, and \citet[Theorem 1.1 and Corollary 5.1]{kang} obtained the weighted comparison for variable channels using the stated moment input. We use these results explicitly below. Appending perfect rays gives the finite-level comparison for the complete posterior second moment immediately. The alternative analysis of the homogeneous binary tree by \citet{shmalo} concerns complete level observations. A success probability requires a first absolute moment. A single coordinate report erases the product direction entirely. We build on the weak-leaf approach and higher-moment control in \citet{long,kang}. The new difficulty is to handle unequal second moments of different characters and then combine the resulting coordinate estimates on a single tree.
+
+The missing direction persists if the choice between $U$ and $V$ is fair and revealed. That terminal channel has rank three, with zero product direction. A fixed coordinate alone has rank two. Two siblings revealing different coordinates across positive edges do give a rank-four experiment. Its three nonconstant coefficients are $\lambda_1,\lambda_2,\lambda_1\lambda_2$. Thus a grouping argument works in some examples. The smallest coefficient can tend to zero, including in~\eqref{eq:edges}, and arbitrary trees need not admit such groups. The full-rank result of \citet[Proposition 38]{gp} uses the regular or Poisson tree setting of their Theorem 1 and condition (27) or (28) of their Theorems 14 and 15. We use the same basic degradation principle as their Lemma 39 when a uniform experiment is available. The central issue here is obtaining a quantitative guarantee without that premise.
+
+\section{Mass, experiments and a coordinate estimate}\label{sec:coordinate}
+
+\subsection{A finite flow convention}
+
+Insert perfect edges to make each branching operation binary. Use three operations, a terminal, passage through one edge, and a fork of two experiments on the same state. The last operation means independence conditional on that state. A mass profile has nonnegative values $x$ at these operations. An edge replaces a child mass $x$ by $\lambda^2 x$. A fork adds its incoming masses $a,b$. The energy of a profile is computed by the rules
+\begin{align*}
+ \mathcal E_d(\text{terminal})&=x^d, &
+ \mathcal E_d(\text{edge})&=\mathcal E_d(\text{child}),\\
+ \mathcal E_d(\text{fork})&=(a+b)^d+
+       \max\{\mathcal E_{d,1}-a^d,\mathcal E_{d,2}-b^d\}.
+\end{align*}
+The empty profile has energy zero. Equivalently, take the maximum over paths of the root mass to power $d$ plus $\sum_e(1-\lambda_e^{2d})x_{\mathrm{child}(e)}^d$. Telescoping proves the equivalence. In particular all local masses are at most one for a unit energy budget. The absolute contribution of a leaf to the root is its mass times its path product of squared copy probabilities. These contributions add, and each is at most $r$. Zero edges may be removed and unused terminals can still receive questions.
+
+For completeness, the largest root mass with energy at most one is~\eqref{eq:cap}. Given a branch of capacity $x_i>0$, accepting mass $a_i$ requires energy $(a_i/x_i)^d$ by homogeneity. The residual budget after subtracting $a_i^d$ must therefore be at least $a_i^d(x_i^{-d}-1)$. With a common residual budget $t^d$ each branch can supply up to $t x_i/(1-x_i^d)^{1/d}$. At the optimum their sum is $t S_d$ and $t^d+(tS_d)^d=1$. A unit branch can carry the entire unit mass. A zero branch carries none. This also proves attainment, and shows that binary expansion leaves the answer unchanged. On decreasing any terminal masses and recomputing the profile, energy cannot increase, since the fork surcharges $(a+b)^d-a^d$ and $(a+b)^d-b^d$ are nondecreasing in both arguments.
+
+\subsection{Precisely what is imported}
+
+For a posterior on the four states write $x=(x_1,x_2,x_3)$ for the means of $U,V,UV$. Its density relative to the uniform law at $(i,j)$ is $1+i x_1+j x_2+ij x_3$. Put $A=|x|^2$ and $m=\E A$. Thus $m$ is four times the expected squared Euclidean displacement of the posterior from the prior. We use the following external input.
+
+\begin{quote}
+For complete experiments generated from revealing or uninformative leaves by symmetric channels of strength in $[0,1]$ and conditionally independent products, the laws belong to the class in \citet[Proposition 3.2]{threshold}. For two such experiments the product information is at most $m_1+m_2-(\E[A_1^2]m_2+m_1\E[A_2^2])/1000$.
+\end{quote}
+
+This is the closure and saving in their equation (3.9), as specified in \citet[Assumption 2.1]{kang}. The class requires $\E H\ge0$ for a polynomial $H$ of the posterior. A coordinate observation gives a uniform posterior on two colors, the example with $H=-3/25$ following equation (3.7) of \citet{threshold}. Even after adding sign noise of correlation $t>0$, the value is $-t^4/10-t^6/50$ by their equation (3.1). Revealing the randomly chosen question does not correct this obstruction. The input involves a computer-assisted polynomial certificate. We have not rerun that certificate. We use this input only for upper bounds on the information from complete experiments. We will also indicate a shorter, optional proof of a lower bound using its subadditivity part.
+
+For clarity, \citeauthor{kang}'s infinite-tree capacity $c_\infty$ omits the root energy. Append a perfect ray to each observed terminal and remove the branches separated by zero edges. The later levels give equivalent experiments, up to ancillary reports independent of the root and all retained observations. The normalized capacity is then $C=c_\infty/\sqrt{1+c_\infty^2}$, with value one at infinity. This follows by adding the squared root mass to the energy and rescaling the flow. Equation (1.5) in that work and $m\le3$ give $m\asymp C$, including $C=0,1$. Hence $F\le\sqrt{m}/2$. Also $G\le\sqrt{3m}/4$ by the density formula. These upper bounds will apply to every degradation of complete observations for the same targets.
+
+For an explicit finite check of the known upper bound, the quoted local input alone yields $m\le60C$. Indeed, construct a feasible profile of mass $m/60$ inductively. Terminals and edges are immediate. At a fork let $a=m_1/60$ and $b=m_2/60$. Both are at most $1/20$. Reduce the left and right profiles by factors $1-d_1$ and $1-d_2$, respectively, where
+\[
+ d_1=2ab+b^2,\qquad d_2=2ab+a^2 .
+\]
+The energy on each side, including the new fork surcharge, is at most $(1-d_i)^2+d_i\le1$. The new mass is $(a+b)(1-3ab)$, whereas Jensen's inequality in the external estimate gives $m/60\le(a+b)(1-3.6ab)$. Scale down as needed. This finite argument isolates the precise input for verification. The comparison itself already follows from \citet{kang}.
+
+\subsection{A random question at each terminal}
+
+The next lemma concerns a single coin. We will use both kinds of questions to estimate that coin. Asking only for $U$ would reduce the problem to the binary one.
+
+\begin{lemma}[Coordinate recovery]\label{lem:coord}
+Suppose a profile of root mass $M$ has $\mathcal E_2\le1$. At each terminal independently pick $U$ or $V$ with equal probability and reveal the choice along with the answer. For either specified root coin the optimal correlation with a sign estimate is at least $\sqrt{M/K_0}$, where $K_0=5120000000000$. The estimate can be randomized so that its law conditional on the root depends only on that coin, through a symmetric binary channel.
+\end{lemma}
+
+\begin{proof}
+Scale all masses by $10^{-5}$, so the new energy is at most $10^{-10}$. In the rest of this proof lower-case scalar masses refer to this scaled profile. At a terminal with scaled mass $a$, add independent binary noise of correlation $\sqrt a$ to the chosen answer. We analyze only the weakened observation. A small second moment will keep the nonlinear terms under control, but we will need to prove this smallness along with the lower bound.
+
+The posterior vector $x$ for the projected experiment is invariant in law under the four maps $(x_1,x_2,x_3)\mapsto(i x_1,j x_2,ij x_3)$ and under exchange of the first two coordinates. These symmetries follow by relabeling all spins and, for exchange, also exchanging the question labels. Define
+\[
+ p=\E x_1^2=\E x_2^2,\quad q=\E x_3^2,\quad
+ h=\E[x_1x_2x_3],\quad k=\E x_1^4,\quad j=\E x_3^4 .
+\]
+At a terminal these five quantities are $(a/2,0,0,a^2/2,0)$. An edge multiplies them by $\lambda^2,\lambda^2,\lambda^3,\lambda^4,\lambda^4$, respectively. We will maintain $p,q\le a$ at each operation. In particular $2p+q\le3a$ and $|h|\le3a$ since $|x_i|\le1$. In the following local estimates these bounds are assumed only at the two inputs.
+
+\paragraph{Two independent marginals.}
+At a fork of masses $a,b$ sample the two posterior vectors $x,y$ under the product of their observation marginals. Write $\E_0$ for this expectation. The true joint density is $Z=1+s$, $s=x\cdot y$. If $z$ denotes the new posterior vector, then
+\begin{equation}\label{eq:bayes}
+ Z z_i=N_i=x_i+y_i+x_j y_k+x_k y_j,\qquad \{i,j,k\}=\{1,2,3\}.
+\end{equation}
+These are the coefficients obtained by multiplying the two densities of the state. We have $0\le Z\le4$. At $Z=0$ all $N_i$ vanish and we may set $z=0$. The formula for every new expectation includes the factor $Z$.
+
+Use subscripts 1 and 2 on moments for the incoming experiments. Put $\Delta=12(b|h_1|+a|h_2|)$. We claim
+\begin{align}
+ p'&\ge p_1+p_2+p_1q_2+q_1p_2-2p_1p_2-\Delta,\label{eq:first}\\
+ q'&\ge q_1+q_2+2p_1p_2-2q_1q_2-\Delta,\label{eq:third}\\
+ |h'|&\le |h_1|+|h_2|+10^5ab,\qquad
+ k'\le k_1+k_2+2\cdot10^5ab.\label{eq:high}
+\end{align}
+Indeed, $Z z_i^2\ge N_i^2(1-s)$ since the difference is $Zz_i^2 s^2$. Denote the three incoming second moments in order $i,j,k$ by $P,A,B$ and $R,C',D'$. Averaging the right side over the four sign changes of $y$ and using independence gives
+\[
+ P+R+AD'+BC'-2PR-2\{h_1(C'+D')+(A+B)h_2+h_1h_2\}.
+\]
+Here the cross terms containing three distinct coordinates of an input survive. The absolute value of the expression in braces, times two, is bounded by $\Delta$ from the local information bounds. This proves~\eqref{eq:first} and~\eqref{eq:third}.
+
+\paragraph{Higher moments without a denominator bound.}
+Set $T=|x|^2|y|^2$ and $e_i=z_i-x_i-y_i$. From~\eqref{eq:bayes},
+\[
+ e_i=x_jy_k+x_ky_j-s z_i,\qquad e_i^2\le4T .
+\]
+For $f(x)=x_1x_2x_3$ or $x_1^4$ subtract
+\[
+ f(x)+f(y)+\nabla f(x)\cdot(z-x)+\nabla f(y)\cdot(z-y)
+\]
+from $f(z)$. The two linear corrections have mean zero under the true joint law by conditional expectation. For the cubic the remainder has six terms of the form $x_i y_j e_k$, three of the form $(x_i+y_i)e_j e_k$, and $e_1e_2e_3$. Their absolute sum is at most $100T$, since $|e_i|\le3$. For the quartic write $u=x_1$, $v=y_1$, $w=e_1$. The remainder is
+\[
+ 6u^2v^2+12uv(u+v)w+6(u+v)^2w^2+4(u+v)w^3+w^4,
+\]
+of absolute value at most $1000T$. Now $\E_0 T\le9ab$ and $Z\le4$, giving~\eqref{eq:high}. The same proof with the third coordinate in place of the first gives $j'\le j_1+j_2+2\cdot10^5ab$. In particular the fourth moment bound works also for a single observed binary character, by setting the other characters to zero.
+
+\paragraph{An upper estimate for the larger second moment.}
+Write $g=\max(p,q)$. Assume $k_1,j_1\le 10^5 a^2$ and $k_2,j_2\le 10^5 b^2$ at the two inputs. We claim
+\begin{equation}\label{eq:max}
+ g'\le g_1+g_2+\Delta+172800000ab(a+b).
+\end{equation}
+To see this, set $A_x=|x|^2$, $A_y=|y|^2$. The bound on $e_i^2$ gives
+\[
+ z_i^2\le4(A_x+A_y)+8A_x A_y\le16(A_x+A_y)
+\]
+since $A_x,A_y\le3$. Thus the nonnegative remainder $Zz_i^2s^2$ is bounded by $64(A_x^2 A_y+A_x A_y^2)$. By exchange symmetry and the fourth moment bounds,
+$\E_0 A_x^2\le3(2k_1+j_1)\le900000a^2$ and likewise for $y$. Independence gives the last term of~\eqref{eq:max}.
+
+It remains to bound the leading terms on the right of~\eqref{eq:first} and~\eqref{eq:third} before the error. For $p'$ these are the sum of $p_1+p_2(q_1-p_1)$ and $p_2+p_1(q_2-p_2)$. For $q'$ they are
+\[
+ q_1+2p_2(p_1-q_1) + q_2+2q_1(p_2-q_2).
+\]
+Each expression is a sum of two convex combinations since $2p_2,2q_1\le1$. Both are at most $g_1+g_2$, giving~\eqref{eq:max}.
+
+\paragraph{Paying for unequal second moments.}
+Let $f=\min\{p,(p+q)/2\}$. For $0\le t\le1/2$ we have
+\[
+ f\le p+t(q-p),\qquad 2f\le p+q+t(p-q).
+\]
+The first inequality with $t=p_{\rm other}$ at each input and~\eqref{eq:first} give $p'\ge f_1+f_2-\Delta$. For the second inequality use $t=q_{\rm other}$ and add~\eqref{eq:first} and~\eqref{eq:third}. The quadratic change in that sum is $q_2(p_1-q_1)+q_1(p_2-q_2)$. Since each incoming moment is at most $3\cdot10^{-5}$, both choices are legal. Consequently
+\begin{equation}\label{eq:min}
+ f'\ge f_1+f_2-\Delta .
+\end{equation}
+No ordering of $p$ and $q$ is required.
+
+\paragraph{Accumulating the losses.}
+Attach an auxiliary number $u\ge0$ to every operation. Start with zero, multiply by $\lambda$ on an edge, and combine $u,v$ at a fork of masses $a,b$ by
+\[
+ (a+b)w=au+bv+ab .
+\]
+Use $w=0$ if $a+b=0$. Equation~\eqref{eq:high} and induction give $|h|\le10^5 a u$ and $k,j\le10^5a^2$ at mass $a$. These are simultaneous bounds with the second moments, proved below. Thus $\Delta\le K ab(u+v)$ where $K=1200000$.
+
+The quadratic form $Q(a,u)=6a^2-8au+3u^2$ is nonnegative. Two useful inequalities are
+\begin{align}
+ Q(\lambda^2 a,\lambda u)&\le Q(a,u),\label{eq:Qedge}\\
+ (a+b)Q(a+b,w)+2ab(u+v)&\le aQ(a,u)+bQ(b,v)+30ab(a+b).\label{eq:Qfork}
+\end{align}
+For~\eqref{eq:Qedge} the difference matrix has nonnegative diagonal and determinant $2(1-\lambda)^4(\lambda^2+4\lambda+1)$. For~\eqref{eq:Qfork} expand the square of $au+bv+ab$ and use
+\[
+ (a+b)w^2\le au^2+bv^2+2ab(u+v)+ab(a+b),
+\]
+which follows from weighted Cauchy--Schwarz and nonnegativity. This calculation charges a split according to its actual mass, and charges nothing for a long stretch of single-child operations.
+
+Here is the simultaneous induction. At every operation of mass $a$ with available energy $E\le10^{-10}$, in addition to the stated bounds on $h,k,j$ we claim
+\begin{equation}\label{eq:ceiling}
+ g\le a/2+200000000a\{11E-Q(a,u)\}\le a,
+\end{equation}
+and
+\begin{equation}\label{eq:credit}
+ f\ge a/4+K a\{Q(a,u)-10E\}.
+\end{equation}
+Here available energy means any upper bound on the energy of the profile below that operation. The last inequality of~\eqref{eq:ceiling} uses $Q\ge0$ and $E\le10^{-10}$. At a terminal $Q(a,0)=6a^2\le6E$, while passage through an edge follows from~\eqref{eq:Qedge}. At a fork use the two child budgets $E-(a+b)^2+a^2$ and $E-(a+b)^2+b^2$. The mass-weighted sum of their reductions from $E$ is $3ab(a+b)$. After multiplication by 10 this compensates for the last term in~\eqref{eq:Qfork}. The remaining $2ab(u+v)$ covers the loss in~\eqref{eq:min}. This proves~\eqref{eq:credit}. For~\eqref{eq:ceiling} the coefficient 11 in place of 10 leaves a further $3ab(a+b)$ inside the mass-weighted sum. After multiplication by $200000000$ the two margins cover both errors in~\eqref{eq:max}. This closes the induction without a complete-observation estimate.
+
+Since $10K E\le1/8$ and $Q\ge0$, we obtain $p\ge f\ge a/8$. By Cauchy--Schwarz twice, $p^3\le k(\E|x_1|)^2$. At the root $a=M/100000$, so the optimal correlation $\E|x_1|$ has the asserted lower bound, including the trivial case $M=0$. The same holds for the other coin. To make the conditional output law symmetric, apply independent uniform global flips to both coordinates, run the decision rule and undo the flip of the requested coordinate. Averaging projects its conditional mean onto that character without changing correlation. A sign with mean $\alpha U$ given $(U,V)$ is a binary symmetric observation of $U$ alone.
+\end{proof}
+
+For later use, let $\alpha(\tau)$ be the optimal correlation from the weakened experiment given the question assignment $\tau$. The symmetrization can use flips alone for each fixed $\tau$. Jensen's inequality conditional on $\tau$ and the upper bound on $p$ in~\eqref{eq:ceiling} give
+\begin{equation}\label{eq:tagged}
+ \E_\tau\alpha(\tau)\ge\sqrt{M/K_0},\qquad
+ \E_\tau\alpha(\tau)^2\le M/100000 .
+\end{equation}
+
+There is also a shorter argument if one uses the external subadditivity stated earlier. Send the entire pair at each terminal through a four-state channel of strength $\sqrt a$ before projection. Its complete information is $3a$. Subadditivity and edge scaling preserve $m\le3a$ up the tree. Conditional Jensen gives $2p+q\le3a$ and hence $|h|\le3a$ after projection. This lets us omit $j$ and~\eqref{eq:max} as well as~\eqref{eq:ceiling}, and use the scale $10^{-4}$ for the lower estimate. The external saving is never applied to a projected experiment.
+
+Each fixed balanced partition of four states is one of the three characters up to sign. The complete experiment admits all permutations of the states. It can simulate Lemma~\ref{lem:coord} and therefore gives $F\gtrsim\sqrt C$. Guessing the winning half and choosing uniformly within it gives $G\ge F/2$. Together with the imported upper bound this completes the assertions about full data.
+
+\subsection{Binary experiments}
+
+\begin{lemma}\label{lem:binary}
+For binary broadcast with edge correlations $\lambda_e$, optimal correlation with the root is comparable to $\sqrt{C_1}$. In particular, binary symmetric votes that are conditionally independent given one common uniform sign, with nonnegative correlations $\alpha_i$, give correlation at least a constant times $\sqrt{\min(1,\sum_i\alpha_i^2)}$.
+\end{lemma}
+\begin{proof}
+Let $p$ denote the second moment of the binary posterior mean and $k$ its fourth moment. Conditional on squared incoming means $x,y$ in the product of observation marginals, averaging over signs with the joint likelihood gives
+\[
+ \frac{x+y-2xy}{1-xy}
+\]
+with value one if $x=y=1$. This lies between $x+y-2xy$ and $x+y-xy$, as is seen by multiplication by $1-xy$. The same bounds hold for outgoing $p$ with $x,y$ replaced by incoming second moments, by independence under the reference law.
+
+For the upper bound, $p\le2C_1$ by induction. If two input capacities are $a,b$ the output $C_1$ dominates each and satisfies $(1-ab)C_1=a+b-2ab$, also for perfect inputs. When either input is at least $1/2$ the bound is automatic. Otherwise monotonicity of $x+y-xy$ on the unit square gives $p\le2(a+b-2ab)\le2C_1$. Apply Cauchy--Schwarz.
+
+For the lower bound halve a maximizing mass profile, so its energy is at most $1/2$. At each terminal add binary noise giving squared correlation equal to the local mass. At an operation of mass $x$ with available energy $E$, induction gives
+\[
+ x(1-E)\le p\le x,\qquad k\le2000x^2 .
+\]
+At a fork of masses $a,b$ the child budgets are $E-b,E-a$. Their contributions pay the second moment loss of at most $2ab$. For the fourth moment use the preceding quartic estimate with $Z\le4$ and $\E_0 T\le ab$. Edges scale the two moments by $\lambda^2$ and $\lambda^4$. Interpolation as in Lemma~\ref{lem:coord} gives squared correlation at least $x/16000$. For a star one may prescribe incoming masses totaling at most $1/2$, each bounded by the corresponding $\alpha_i^2$, by further weakening the votes. Represent the weakened votes as noisy terminal experiments on the common sign, joined only by forks. In this representation the energy is the sum of the masses. Taking half the clipped total suffices.
+\end{proof}
+
+The product process itself is a binary broadcast, giving the assertion for $D$ in Theorem~\ref{th:main}.
+
+\section{Pairing the reports}\label{sec:pair}
+
+\subsection{Separating one subtree from the rest}
+
+Take a unit-budget maximizing profile for $C>0$. Descend from the root while the current subtree supplies more than $C/2$ in absolute mass. At a fork take the heavier child. Stop upon first reaching mass at most $C/2$ or a terminal. If $z$ is the stopping vertex, its absolute mass $M$ and the sum $S_0$ of the absolute contributions of all branches leaving the path to $z$ satisfy
+\begin{equation}\label{eq:split}
+ M\ge C/4,\qquad S_0=C-M\ge (C-r)/2.
+\end{equation}
+Indeed the mass cannot fall by more than half at a chosen fork, and a terminal contributes at most $r$. For $2r\le C$ we have $S_0\ge C/2$. If $S_0=0$ the desired lower bound is trivial. Write $L$ for the product of copy probabilities from $o$ to $z$. The local mass at $z$ is $M/L^2$, with $L>0$.
+
+We need room for all random choices of questions \emph{before} seeing any states. Partition the terminals into the subtree of $z$ and its complement. In each block split the list into two nearly equal parts and retain the part of larger absolute mass. Repeat once on the retained part. A block of size $k$ retains at least a quarter of its mass on at most $\lceil k/4\rceil$ terminals. For two nonempty blocks of total size $N\ge3$, at most $\lceil N/2\rceil$ terminals are retained. Indeed four times the number retained is at most $N+6$, which suffices for $N\ge5$, and $N=3,4$ follow directly. Set all other masses to zero. The pruning observation following~\eqref{eq:cap} preserves feasibility. Any assignment to the retained positions can be completed to a balanced assignment by filling unused positions. Ignore the added responses. At a position of zero mass the auxiliary label and the fair answer after weakening can be simulated privately, irrespective of the question used for completion.
+
+At $z$ use Lemma~\ref{lem:coord} to get a vote $A$ with conditional mean $\alpha U_z$ where
+\[
+ \alpha^2\ge M/(H L^2),\qquad H=4K_0.
+\]
+In each side branch, including its departing edge, use the same lemma for $V$ at the vertex of departure. For these votes write $\beta_i$ for their correlations. They satisfy $\sum_i\beta_i^2\ge S_0/H$ because absolute mass discounts local mass by a path factor at most one. One may also multiply each retained side profile by that path factor before constructing the vote, as in the random assignment proof below. Use independent random choices. Conditional on the path states, the votes come from disjoint descendant experiments and hence are independent. Their conditional laws depend on $U_z$ and the respective $V$ signs alone.
+
+Let $W$ be the optimal estimate of a \emph{common} sign from conditionally independent binary symmetric votes of strengths $\beta_i$, applied to the side votes. Let $\gamma$ be its correlation in that common-sign experiment. We claim
+\begin{equation}\label{eq:spine}
+ \E[X A W]=L\alpha\gamma .
+\end{equation}
+Condition on the copy indicators along the path, for analysis only. They cut the path into constant segments, each with an independent uniform pair. Given these indicators, the entire sequence of first signs is independent of the sequence of second signs. Integrating $A$ and $W$ therefore produces a factor $\alpha\,\E[U_o U_z\mid\text{indicators}]$. A single redraw makes this factor zero, including when the fresh sign happens to match. If all edges copy, the second signs coincide, and the correlation is $\alpha\gamma$. This event has probability $L$. The decoder never tests for the event.
+
+Lemma~\ref{lem:binary} gives $\gamma^2\ge S_0/(16000H)$ by thinning to total squared correlation $S_0/H$. Equation~\eqref{eq:spine} provides squared correlation at least $M S_0/(16000H^2)$. Every question assignment used is legal after completion. The performance is an average over choices independent of the spins and propagation. Some deterministic assignment attains at least that average with its own optimal decoder. No question labels need to be transmitted. This proves the lower bound in~\eqref{eq:main} for $N\ge3$.
+
+For two terminals let $L$ be the common trunk strength and $a\le b$ the two remaining path strengths. The product of complementary answers has correlation $Lab$. Since $C\le L^2(a^2+b^2)$ and $r=L^2b^2$, we have $C(C-r)\le2(Lab)^2$. For a single terminal $C=r$ and $B=0$, and for an empty level all advantages vanish.
+
+Finally $B\le F$ by simulation. Complete and direct observations decrease in informativeness with depth. A single best direct report gives $2D\ge\sqrt r$. Hence $D_n\to0$ implies $r_n\to0$. If $F$ stays positive while $r$ tends to zero, then $C$ stays positive and eventually $2r\le C$. This proves the asymptotic assertion.
+
+\subsection{Why the two powers are sharp}
+
+On a four-leaf star with all squared strengths $x\in(0,1/4]$,
+\[
+ r=x,\qquad C=\frac{4x}{\sqrt{1+15x^2}},\qquad B=x/2 .
+\]
+Each group consists of two votes that are independent conditional on its own coin. A tie is uninformative, so each group has optimal correlation $\sqrt x$. The experiments for the two coins are independent because they use disjoint edges at the root. Their posterior means multiply. Thus every balanced assignment has the stated advantage and $2r\le C\le4r$. In contrast, a two-leaf weak star has $C=2x/\sqrt{1+3x^2}<2r$ and would miss the stipulated regime. For the other extreme, fix the four-leaf star at $x=1/4$ and add a common incoming edge of strength $t$. This multiplies both $r$ and $C$ by $t^2$ and the advantage by $t$. Hence $B$ can also be of order $\sqrt C$ with $2r\le C$.
+
+\subsection{Uniformly random balanced questions}\label{sec:random}
+
+We prove Theorem~\ref{th:random}. The constants serve to exhibit uniformity. They do not predict typical performance.
+
+\paragraph{A test using independent questions.}
+Keep the path to $z$ from~\eqref{eq:split}. For now retain arbitrary subsets of terminals in the two blocks, with positive absolute masses $m$ below $z$ and $s$ in the side branches, using the original maximizing profile. On these subsets ask independent fair questions. We claim that with probability at least $p_*=10^{10}/(64000K_0^2)$ over these questions we get advantage at least $c_*\sqrt{ms}$.
+
+Use the weakened observations of Lemma~\ref{lem:coord} at $z$, with the retained local mass $m/L^2$. In each side branch reduce its retained profile by the squared product of copy probabilities from the root to the departure point. Thus the sum of local masses presented to the side experiments is exactly $s$. These reductions preserve the energy bound. After the labels are chosen use the optimal single-coordinate votes, symmetrized separately for each realized assignment. Denote the resulting random correlations by $\alpha$ and $\beta_i$. Conditioned on the labels, apply the optimal common-sign rule to the side votes, and let $\gamma$ be its correlation in that common-sign experiment.
+
+By~\eqref{eq:tagged}, $L^2(\E\alpha)^2\ge m/K_0$ and $L^2\E\alpha^2\le10^{-5}m$. Similarly $\sum_i(\E\beta_i)^2\ge s/K_0$ and $\sum_i\E\beta_i^2\le10^{-5}s$. Ignoring the labels after forming the votes gives conditionally independent common-sign channels of strengths $\E\beta_i$ in the star. By Lemma~\ref{lem:binary}, weakening to total squared strength $s/K_0\le1/2$ gives $(\E\gamma)^2\ge s/(16000K_0)$. Conversely the binary upper recursion $p'\le p_1+p_2$ gives $\gamma^2\le\sum_i\beta_i^2$ for each assignment. The two sets of labels are independent. By~\eqref{eq:spine} the test correlation $R=L\alpha\gamma$ therefore satisfies
+\[
+ (\E R)^2\ge ms/(16000K_0^2),\qquad \E R^2\le 10^{-10}ms .
+\]
+Cauchy--Schwarz applied to the part above half the mean proves the claim, since advantage is half the correlation. All randomness in the estimate can be integrated out for each fixed assignment.
+
+\paragraph{Enforcing balance.}
+For $N\ge3$ choose a uniform subset of $h=\lceil N/2\rceil$ terminals, ask independent fair questions on it, and choose uniformly among all balanced completions. Completions exist even if the first $h$ questions coincide. Invariance under permutations and exchange of the two labels makes the resulting assignment uniform on the balanced assignments. A specified pair of distinct terminals belongs to the subset with probability $h(h-1)/(N(N-1))\ge1/6$. For the retained masses $m,s$ this gives
+\[
+ \E[ms]\ge M S_0/6,\qquad ms\le M S_0 .
+\]
+Thus $ms\ge M S_0/12$ with probability at least $1/12$. Use the preceding test, ignore the additional responses, and apply~\eqref{eq:split}. We may take $c_0=c_*/\sqrt{96}$ and $p_0=p_*/12$. The decoder need not receive the sampling history. Given any completed assignment, the optimal decoder dominates the test using any particular witnessing subset. The zero bound and the cases $N\le2$ follow directly from the deterministic proof.
+
+\subsection{A fixed linear guarantee with high probability}\label{sec:concentration}
+
+The second part of Theorem~\ref{th:random} needs control over which labels were drawn. We first treat independent labels, without conditioning on a total count. Scale a given profile by $\varepsilon=10^{-5}$. At a terminal of scaled mass $a$ now give the answer noise of correlation $\sqrt{a/2}$. For a fixed realization of the labels write $X_i$ for the second moment of the posterior in direction $i$, averaging only the observations. In general $X_1\ne X_2$.
+
+\paragraph{A lower bound for every label realization.}
+We use $u,v,w,Q$ from Lemma~\ref{lem:coord}. At a fork of masses $a,b$ write
+\[
+ P_i(X,Y)=X_i+Y_i-2X_iY_i+X_jY_k+X_kY_j,\qquad
+ \delta=1200000ab(u+v)
+\]
+for a permutation $(i,j,k)$ of $(1,2,3)$. Then the output second moment in direction $i$ lies in
+\begin{equation}\label{eq:interval}
+ \left[P_i(X,Y)-\delta,\ P_i(X,Y)+\delta+172800000ab(a+b)\right].
+\end{equation}
+Here all three input coordinates are bounded by their respective masses. To check these assertions inductively, the sign symmetry still holds for any assignment. The orbit expansion after~\eqref{eq:high} applies in each direction. The mixed third moment is bounded as before and each of the three fourth moments is at most $10^5$ times the mass squared. The proof of~\eqref{eq:max} uses $\E_0 A_x^2\le3\sum_i\E_0 x_i^4$, so the remainder estimate is unchanged. On $[0,1/2]^6$ the function $P_i$ is nondecreasing in each argument. Replacing each vector by its largest coordinate in every position bounds $P_i$ by the sum of the two maxima. The same induction as for~\eqref{eq:ceiling}, starting at maximum $a/2$, closes all the bounds. This argument needs no exchange symmetry for a fixed assignment.
+
+Define a vector $y$ that depends only on the labels. At the leaves use the actual three second moments. Multiply by $\lambda^2$ on an edge. At a fork with child vectors $y,z$ set
+\[
+ y'_i=\max\{0,P_i(y,z)-\delta\}.
+\]
+Monotonicity and~\eqref{eq:interval} show that each coordinate is a lower bound for its actual counterpart. For this auxiliary vector put
+\[
+ p=(y_1+y_2)/2,\quad d=(y_1-y_2)/2,\quad q=y_3,\qquad
+ f=\min\{p,(p+q)/2\}.
+\]
+Subscripts $L,R$ indicate children. Before taking the positive part, the updates of $p,q$ have the respective leading terms in~\eqref{eq:first} and~\eqref{eq:third}, with $\delta+2d_Ld_R$ subtracted from each. Clipping can only increase $f$. Thus
+\[
+ f'\ge f_L+f_R-\delta-2d_Ld_R .
+\]
+To track the last term define $\Sigma=0$ at a leaf, multiply by $\lambda^2$ along an edge, and set $\Sigma'=\Sigma_L+\Sigma_R+2d_Ld_R$ at a fork. Now~\eqref{eq:credit} with initial coefficient $1/8$ gives
+\begin{equation}\label{eq:proxy}
+ f+\Sigma\ge a/8+1200000a\{Q(a,u)-10E\}
+             \ge (1/8-0.0012)a .
+\end{equation}
+Indeed $f=a/8$ at each terminal, and the fork compensation is identical to that for~\eqref{eq:credit}.
+
+\paragraph{Variance over the labels.}
+At a node with scaled mass $a$, let $w_0$ be its largest local leaf contribution. Exchange of the two labels negates $d$ and preserves $p,q,\Sigma$. Hence $d$ has mean zero and is orthogonal to $\Sigma$. Independence of the labels in disjoint branches gives $\E\Sigma=0$ by induction. We claim
+\begin{equation}\label{eq:variance}
+ V=\E d^2\le w_0 a/16,\qquad T=\E\Sigma^2\le w_0 a E/64 .
+\end{equation}
+These hold at leaves. At an edge both variances and the product $w_0 a$ scale by $\lambda^4$. At a fork the untruncated half-difference is
+\[
+ (1-2p_R-q_R)d_L+(1-2p_L-q_L)d_R .
+\]
+Taking positive parts can only reduce the absolute difference. Both coefficients lie in $[0,1]$, and the cross term averages to zero by an exchange on just one side. Thus $V'\le V_L+V_R$. Also $T'=T_L+T_R+4V_LV_R$ by independence and centering. At this fork set $w_0$ to the larger child maximum. Then $4V_LV_R\le w_0 ab^2/64$ since the right maximum is at most $b$. The two child budgets save $3w_0 ab(a+b)/64$ relative to $w_0(a+b)E/64$. This proves~\eqref{eq:variance}.
+
+These estimates also control a forest of tests with disjoint label sets. Let $A$ be the sum of their scaled root masses, $w_0$ the largest contribution in any test and $E\le10^{-10}$ a common budget. For the same requested coordinate in each test, let $P_i^*$ denote its actual second moment in test $i$. By~\eqref{eq:proxy} their sum is at least $(1/8-0.0012)A-\sum_i(\Sigma_i\pm d_i)$, with sign determined by the requested coordinate. This centered sum has variance at most $w_0 A(1/16+E/64)$. For $A>0$, Chebyshev's inequality at $A/25$ gives
+\[
+ \Prb\left\{\sum_i P_i^*<A/12\right\}\le40w_0/A .
+\]
+Outside this event the optimal conditional correlations $\beta_i$ satisfy
+\[
+ \sum_i\beta_i^2\ge \frac{A}{1728\cdot10^5}.
+\]
+Indeed, if $a_i$ is test $i$'s scaled mass, interpolation gives $10^5 a_i^2\beta_i^2\ge(P_i^*)^3$. Apply Jensen's inequality to the ratios $P_i^*/a_i$ with weights $a_i/A$, skipping zero masses.
+
+\paragraph{Returning to balanced designs.}
+The claim is automatic if $C\le1408r$. Otherwise $C\le Nr$ gives $N\ge3$ and in particular $2r\le C$. Then $M,S_0\ge C/4$. In a block of mass $W$ the uniform subset used above retains mass of mean at least $W/2$ and variance at most $rW$. Indeed different inclusion indicators have nonpositive covariance and the sum of squared contributions is at most $rW$. The chance that either block retains less than one quarter of its mass is at most $16r/M+16r/S_0\le128r/C$.
+
+Otherwise $m,s\ge C/16$. Given the subset, apply the forest estimate to the test at $z$ with $A=\varepsilon m/L^2$, $w_0\le\varepsilon r/L^2$, and then to the reduced side branches with $A=\varepsilon s$, $w_0\le\varepsilon r$. The chance of a further failure is at most $40r/m+40r/s\le1280r/C$. On success,
+\[
+ L^2\alpha^2\ge m/(4K_0),\qquad \sum_i\beta_i^2\ge s/(4K_0).
+\]
+The star bound and~\eqref{eq:spine} give advantage at least $c_*\sqrt{ms}/2\ge c_* C/32$. Ignoring the extra answers is legal under every completion. This proves~\eqref{eq:random}.
+
+Finally take six leaves in a star, three of squared strength $0<x\le1/4$ and three of strength zero. Here $C=3x/\sqrt{1+8x^2}\ge2r$. All useful leaves report the same coin with probability $2/\binom63=1/10$, and the resulting advantage is zero. This verifies the stated limitation.
+
+\subsection{Proof of Theorem~\ref{th:ray}}
+
+Use the terminal on the chosen path for $U$. For the side branches take independent maximizing profiles at their departure points, each including its departing edge. Scale all masses by $1/\max(1,S)$. Their total local mass is $\min(1,S)$. Retain a quarter of this total as above, by bisecting the whole list of side terminals twice using contributions measured at the respective departure points. If there are $N\ge3$ terminals, $\lceil(N-1)/4\rceil+1\le\lceil N/2\rceil$. For $N=2$ simply ask the other terminal for $V$, giving squared side correlation $S$. With one terminal $S=0$. The lower bound now follows from~\eqref{eq:spine} with $\alpha=1$ and Lemma~\ref{lem:binary}.
+
+For the upper bound supply the location of the first redraw on the path, allowing a special value for no redraw. This location is independent of the root. All side reports before that redraw have a common parent state equal to the root. Everything from the redraw onward is independent of the root and the preceding reports. In the no-redraw case the path terminal supplies just one root coin. In either case we can give a still stronger experiment, consisting of that one root coin and complete observations from every side branch, attached independently to the root. The coin revealed is fixed by the assignment.
+
+Write $m$ for the complete information of this side star before revealing the coin. Subadditivity and the complete comparison give $m\lesssim S$. If the extra coin is $U$, the mean absolute posterior of $X$ after revealing it is
+\[
+ \E\left[\frac{|x_2+x_3|+|x_2-x_3|}{2}\right]\le\sqrt m ,
+\]
+where $x$ is the posterior vector before revealing it. This follows by weighting each possible value of $U$ by its posterior probability, and remains valid for a deterministic posterior coin. The other choice is symmetric. This proves~\eqref{eq:ray}. If $r_n$ decreases to a positive value, paths with squared product at least this value form a locally finite tree of unbounded depth. The infinite path lemma gives the claimed ray.
+
+\section{The asymmetric tree}\label{sec:asym}
+
+\subsection{Two inverse powers}
+
+In~\eqref{eq:edges}, $0<b_k\le a_k<1$ and the all-left path has squared strength $3/n$. Put $s_k=a_k+b_k$, $P_3=1$ and $P_k=\prod_{j=4}^k s_j$. We first prove
+\begin{equation}\label{eq:cost}
+ C_d^{-d}\asymp P_n^{-d}+\sum_{k=4}^n\frac{1}{kP_{k-1}^d}
+ \asymp H_{d\theta}(n),\qquad d=1,2.
+\end{equation}
+Write $W$ for the inverse $d$th power of the capacity below split $k$. Both child subtrees have this value. Put $A=a_k/s_k$, $B'=b_k/s_k$, $R=W/s_k^d$. Define
+\[
+ u=(R-A^d)^{1/d},\qquad v=(R-(B')^d)^{1/d},\qquad
+ t=(A/u+B'/v)^{-1}.
+\]
+Here $0<u\le v$. Equation~\eqref{eq:cap} gives $1+t^d$ for the new inverse power. Using $u\le t\le Au+B'v$ and convexity,
+\[
+ 1-A^d\le 1+t^d-R \le 1-A^{d+1}-(B')^{d+1}.
+\]
+The upper endpoint equals $2AB'$ or $3AB'$ for $d=1$ or 2. Since $1/(2k)\le B'\le3/k$, the difference is between $1/(2k)$ and $9/k$. Divide by $P_{k-1}^d$ and telescope from the terminal inverse power one to get the first comparison.
+
+For the second, $P_k\asymp(\log k)^\theta$ with uniform constants. Indeed
+\[
+ 0\le \theta(\log\log k-\log\log(k-1))-\log s_k
+ \le 8\left(\frac1{k-1}-\frac1k\right).
+\]
+To see this, bound the difference of the two log-log terms between $1/(k\log k)$ and $1/((k-1)\log(k-1))$ by integration. The gap is at most $2/(k(k-1))$ by differentiating $1/(t\log t)$ for $t\ge3$. Use $z-z^2\le\log(1+z)\le z$ for $z=\theta/(k\log k)$. The error telescopes. The sum in~\eqref{eq:cost} is now comparable to the integral by monotonicity and the bounded ratio of consecutive log powers. Its first term is $1/4$ and the terminal term is at most one. More explicitly, for $f(t)=1/(t(\log t)^{d\theta})$ the summands $w_k=1/(k P_{k-1}^d)$ satisfy
+\[
+ (3/4) f(k-1) \le w_k \le e^{16/3}(\log 4)^4 f(k).
+\]
+For the upper bound use $\log k/\log(k-1)\le\log4/\log3$ and sum the logarithmic error, at most $8/3$ before taking the power $d$. For the lower bound use $(k-1)/k\ge3/4$ and $\log 3>1$. This proves~\eqref{eq:cost}.
+
+In particular, for $\beta\ne1$ the integral in $H_\beta$ equals
+\[
+ \frac{(\log n)^{1-\beta}-(\log 3)^{1-\beta}}{1-\beta}.
+\]
+For $\beta=1$ it is $\log\log n-\log\log 3$. This accounts for both endpoints and all subcritical and supercritical rates in Theorem~\ref{th:family} for complete and direct data.
+
+\subsection{A block of complementary questions}
+
+The parity rule has equally many reports of each kind since siblings differ. Fix $n\ge8$, and cut the tree after split $m=\lfloor n/2\rfloor$. Below each cut vertex name the coordinates so that its all-left descendant reports the local first one. Write $U,V$ for the two signs at the cut vertex. The all-left descendant supplies a first-sign vote $A$ of correlation $L=\sqrt{m/n}$. For each $j=m+1,\ldots,n$, also use the descendant making exactly one right turn, at split $j$. It reports the second sign. Its squared correlation with the second sign just before that split is
+\[
+ b_j\prod_{k=j+1}^n a_k=j b_j/n\ge1/n .
+\]
+Independently weaken this report to a vote $Y_j$ of correlation $1/\sqrt n$ with that sign. Conditional on the all-left path the votes are independent. Put $T=n^{-1/2}\sum_jY_j$ and $q=(n-m)/n$. We have
+\begin{align*}
+ \E[UA]&=L,\\
+ \E[VT]&=\frac1n\sum_{j=m+1}^n\sqrt{\frac{m}{j-1}}\ge Lq,\\
+ \E[UVAT]&=Lq,\qquad \E[T^2]\le q+q^2\le2 .
+\end{align*}
+The third identity uses~\eqref{eq:spine} term by term. The second-moment bound uses $\abs{\E[Y_iY_j]}\le1/n$ for $i\ne j$ by conditioning on the path. In particular a common prefix is counted only once in the target correlation.
+
+For any target sign $Z$, include in $O$ the independent private coins used for weakening. This leaves the posterior of $Z$ unchanged. For a statistic $R$ of these observations, squared correlation in the unnormalized form $(\E[ZR])^2$ is at most $\E[R^2]\,\E|\E[Z\mid O]|$, by Cauchy--Schwarz and boundedness. Apply this to $A,T,AT$. Since $L^2\ge1/3$ and $q\ge1/2$, the three characters each admit a sign estimate of correlation at least $1/24$. Use the flip symmetrization from Lemma~\ref{lem:coord} to obtain estimates $R_1,R_2,R_3$ with conditional means $\alpha U,\beta V,\gamma UV$. They may be dependent. Given the estimates, output a pair $(i,j)$ with probability
+\begin{equation}\label{eq:simulate}
+ \frac14\left[1+\eta\left(\frac{iR_1}{\alpha}+
+                \frac{jR_2}{\beta}+\frac{ijR_3}{\gamma}\right)\right],
+ \qquad \eta=1/72 .
+\end{equation}
+The probabilities are nonnegative and sum to one. Their conditional expectations give exactly the four-state channel of strength $\eta$ from the cut vertex, after undoing the coordinate naming. Different cut subtrees implement it independently conditional on the cut states.
+
+Appending this channel at every cut leaf retains at least $\eta^2$ times the original cut capacity. Scale the old profile by $\eta^2$ and put the original terminal mass beyond each added edge. Each path's new energy is its old energy times $\eta^4$ plus $(1-\eta^4)$ times the old terminal mass squared, at most one. The cut capacity dominates the capacity of the deeper tree by~\eqref{eq:cap}. Thus complete-observation recovery on the simulated tree gives $J_n\gtrsim\sqrt{C_2}$ at the original depth. This is a randomized decoder of the fixed reports, so optimal deterministic decoding attains at least this performance. For the finitely many $4\le n<8$, a single complementary pair has uniformly positive correlation. The upper bound $J_n\le B_n\le F_n$ proves~\eqref{eq:rates}.
+
+For $\theta<1/2$ the ratio $J_n/D_n$ is of order $(\log n)^{1/4}$ for each fixed $\theta$. At $\theta=1/2$ the ratio is of order $(\log n/\log\log n)^{1/4}$. On $(1/2,1]$ the numerator stays positive while the denominator vanishes. Thus the fixed split eventually beats the direct rule even in the regime where both lose their advantage.
+
+\subsection{Most balanced assignments attain the full order}
+
+For $n\ge36$ set $m=\lfloor n/9\rfloor$. At each cut vertex after split $m$ name the coordinates according to the question asked at its all-left descendant. There are $n-m\ge8m$ one-right-turn descendants within the block. A sufficient deterministic condition is that at least $m$ of them report the other coordinate in every block.
+
+To verify this condition suffices, use any $m$ such descendants in the preceding construction, now with $q=m/n=L^2\ge1/12$. The moment identities and lower bounds still apply to the selected terms. The all-left sign has correlation $L$, and $\E T^2\le q+q^2\le2q$ gives correlations at least $L^2q/2\ge1/288$ for the other two characters. Use~\eqref{eq:simulate} with $\eta=1/864$. The same capacity comparison proves the desired lower bound for every assignment satisfying the condition.
+
+For a uniformly random balanced assignment the two labels each occur exactly $2^{n-4}$ times. Conditional on the all-left label of one block, the probability that $r'$ other specified leaves have that label is at most $2^{-r'}$, by sampling without replacement. Fix $8m$ of the one-right-turn leaves and partition them into $2m$ groups of four. If fewer than $m$ leaves have the opposite label, at least $m$ groups are entirely of the all-left label. There are at most $2^{2m}$ choices of $m$ groups, each with probability at most $2^{-4m}$. A union bound over $2^{m-3}$ cut vertices gives failure probability at most $2^{-m-3}$. No independence between blocks of labels was used. These probabilities are summable in $n$, so under any coupling of the uniform designs across depths the full order holds eventually almost surely.
+
+\subsection{Failure of a universal parity rule}\label{sec:failure}
+
+A simple sufficient condition clarifies where a counterexample can occur. If siblings always receive different questions and the products of their two edge strengths at the last split are bounded below by $\delta>0$, each sibling pair gives all three characters with correlations at least $\delta$. Applying~\eqref{eq:simulate} with $\eta=\delta/3$ at every parent yields advantage at least a constant times $\delta\sqrt C$. Thus a uniformly positive lower bound on all strengths rules out failure of this parity rule on a full binary tree. Strict positivity alone does not.
+
+Start with~\eqref{eq:edges} at $\theta=3/4$. Replace each active split by two levels. The left-left and right-right paths are active. For an original squared strength $r_0$ use squared strengths $(1+r_0)/2$ and $2r_0/(1+r_0)$ in succession. Both are strictly between zero and one. Their composition is the original channel. At the $h$th such split, starting at $h=1$, each of the other second edges enters a separate inactive subtree with copy probability $8^{-h}$. Each subsequent edge there has copy probability $1/4$. This is an infinite full binary tree with strictly noisy, positive edges everywhere.
+
+Compare with a process in which the entrances to inactive subtrees always redraw. Couple all other randomness. At depth $2m$ a discrepancy requires a copied entrance followed by an uninterrupted path of copies to the frontier. A union bound gives
+\[
+ \sum_{h=1}^m 2^h 8^{-h}(1/2)^{2m-2h}=m4^{-m}.
+\]
+The same bound controls the change in any optimal success probability because it works for every decision rule. With the entrances cut, inactive reports are jointly independent of the root and active reports. At even depths all active paths have even parity, so the parity rule observes only $U$ there. Its advantage tends to zero. The direct observations on active paths reproduce the original direct experiment and also lose information. Monotonicity extends direct failure to all depths. Complete data retain information on the even active frontiers and therefore at all depths.
+
+At odd depths each active parent produces two differently queried children with both copy probabilities at least $1/\sqrt2$. The two reports and their product have conditional means proportional to the three characters, with multipliers at least $1/2$. The kernel~\eqref{eq:simulate} thus gives a four-state channel of strength $1/72$ at each active parent. Odd-depth advantage is bounded below. For the best balanced rule use the lower bound in Theorem~\ref{th:main} on the even active frontiers and fill the inactive positions evenly. At odd depths the parity rule itself suffices.
+
+\section{How many terminals are needed?}
+
+\subsection{Why shallow examples can be misleading}
+
+We use the group-based Fourier formula of \citet{es}, here with the root character included. Label the three characters by the nonzero elements of $\mathbb F_2^2$. For a subset of reports multiply their characters. Its conditional expectation given the root is the character of their sum times the product of $\lambda_e$ over edges whose descendant sum is nonzero. This follows by integrating edge randomness from the bottom up. Keeping only subsets with sum equal to the target character and inverting the binary Fourier transform gives $\E[X\mathbf{1}_{\{O=o\}}]$ for every response string $o$. Half the sum of absolute values is the exact advantage. This avoids dividing by the probabilities of impossible observations.
+
+\begin{proposition}\label{prop:small}
+For any tree with at most four terminals, the advantage of every balanced assignment is at most that of the best single direct report. In particular $2B\le\sqrt r\le2D$.
+\end{proposition}
+\begin{proof}
+Append independent, uninformative terminals to obtain two reports of each type. This preserves the score of the given assignment. Let $A_1,A_2$ and $B_1,B_2$ indicate the events that the paths from the root to the two first-sign and the two second-sign leaves, respectively, consist entirely of copies. Write $c_{ij}=\E[A_i B_j]$ and $M=\sqrt r$. Every $c_{ij}$ lies in $[0,M]$.
+
+In the inversion above the target requires an odd count of each question. Hence only the four cross pairs contribute, with coefficients $c_{ij}$, since their union of paths has no character cancellation. Factoring out the first answer of each type leaves two relative signs $s,t$. The optimal correlation is therefore
+\[
+ \frac14\sum_{s,t=\pm1}|c_{11}+s c_{21}+t c_{12}+st c_{22}|.
+\]
+The signs in this sum enumerate words with equal counting weights. This does not assume the observed relative signs are independent. Maximizing over the four signs used to remove the absolute values yields either a single signed coefficient or half a signed sum of the four coefficients with an odd number of minus signs. Indeed, a Boolean sign table on two bits either is a signed character or differs from a constant at one entry. By nonnegativity it suffices in the latter case to bound the sums with one negative coefficient.
+
+Up to permutations the required inequality is the elementary Clauser--Horne inequality \citep{ch},
+\[
+ A_1B_1+A_1B_2+A_2B_1-A_2B_2\le A_1+B_1 .
+\]
+It follows by checking the four possible pairs $(B_1,B_2)$. Taking expectations bounds each such sum by $2M$. This proves the claim.
+\end{proof}
+
+\subsection{The first strict reversal}\label{sec:six}
+
+\begin{theorem}\label{th:six}
+With at most five terminals, no predetermined assignment of $U,V$ questions, even without balance, has advantage greater than $D$. There is a tree with six terminals and a balanced assignment for which $B=F>D$. With all edge parameters strictly between zero and one it is still possible to have $B>D$.
+\end{theorem}
+
+\begin{proof}
+We start with the example. Give the root three children with copy probabilities $1/3,1/3,3/5$, respectively. Give each child two perfect descendants. Asking both questions within each pair recovers all three child states. Asking for products gives three votes, one per child, each repeated twice. The two weaker votes together can at most tie the stronger one, since their likelihood ratios are $2,2$ against $4$. The success probability is $4/5$.
+
+For the complete child observations, in units of $1/1440$ the joint mass of a given root state and observed triple is the product of factors $3,3,7$ at the matches, with factor $1$ at mismatches. This includes the root prior. Sum the two weights in each root product class. The stronger child's class wins unless the two weak states coincide and have the opposite product. In that case their class wins by $10-8=2$ units. If they have the opposite product but differ from one another, their class gets only $6$ units. There are eight triples that change the decision. Thus
+\[
+ \tfrac12+B=\tfrac12+F=\frac45+\frac{8\cdot 2}{1440}=\frac{73}{90}.
+\]
+Replacing the six perfect edges by edges of strength $999/1000$ reduces the success of this rule by at most $6/1000$ by coupling. Direct observations are a garbling of the three products and still give success at most $4/5$.
+
+\paragraph{Reductions.}
+A missing question type gives zero advantage. With just one leaf of one type, revealing all the copy indicators can only help. Unless every edge on the path to that leaf is a copy, the missing root sign remains uniform given the data and indicators. Thus the correlation is at most the copy probability of that path, attained by a single direct question there. Proposition~\ref{prop:small} covers the remaining cases up to four terminals. We are left with two $U$ and three $V$ questions, up to exchange.
+
+Replace multiple splits by binary splits with perfect intermediate transmissions. Combine consecutive edges by multiplying their strengths. A common initial chain multiplies both advantages by the same factor, so it suffices to start at a binary split. If two siblings are terminal and have the same question, condition on the product $\tau$ of their answers. For terminal strengths $a,b$ this label has probability $(1+\tau ab)/2$ independently of the parent state and all observations outside the pair. Given the label, the first answer has signed reliability $(a+\tau b)/(1+\tau ab)$ for the corresponding parent sign. The other answer is known. Ignore labels of zero probability, and flip the answer when the reliability is negative. The same calculation holds in the direct experiment, with the same label probabilities and absolute reliabilities. Each conditional comparison reduces to four terminals. The single-question case just handled allows the reduced assignment to be unbalanced.
+
+Next divide the two root strengths by their maximum $h$, assuming $h>0$. If $h=0$ there is no information. For each branch and each answer word write the likelihood given root signs $i,j$ in the rescaled tree as $a+b i+c j+d ij$. Returning to the original strengths multiplies the three nonconstant coefficients by $h$. The $ij$ coefficient in the product of the two branch likelihoods becomes
+\[
+ hL+h^2Q,\qquad L=a_1d_2+d_1a_2,\qquad Q=b_1c_2+c_1b_2.
+\]
+In the direct experiment $Q=0$. In the split experiment, reversing all answers on the first branch leaves $L$ unchanged and negates $Q$. Averaging over the two words, $|L+hQ|$ has the same sum as $|L-hQ|$. By convexity their sum is bounded by its value at $h=1$. Summing over words proves that the original split advantage is at most $h$ times the rescaled one, whereas the direct advantage scales exactly by $h$.
+
+One of the new root edges is perfect. If it ends at a terminal then a direct answer is exact. Otherwise contract it. The three root branches have sizes $1,2,2$ or $1,1,3$. Every remaining two-leaf subtree below the root has one leaf of each type. Number the $U$ terminals $0,1$ and the $V$ terminals $2,3,4$. Represent subsets by bit masks, terminal $i$ having weight $2^i$. Up to permutations within types the two nonterminal edges have descendant masks
+\[
+ (5,10),\qquad (5,7),\qquad (5,13).
+\]
+The last two choices distinguish the type of the third terminal in the size-three branch.
+
+\paragraph{Finite certificate.}
+An optimal split decoder can be chosen odd under reversing either group, since each reversal changes the sign of the target contrast. This includes ties, by choosing a sign on each orbit representative. Normalize answers $0,2$ to $+1$. In the order of the remaining bits $1,3,4$ (least significant first, negatives encoded as one), a decoder is specified by eight signs $f_j$. For masks $a,b$ let $R_{a,b}$ choose fairly between the two majority votes on those sets of direct reports. We show that each table $f$ is dominated in correlation by a single $R_{a,b}$ throughout all three shapes. Use the ordered list
+\begin{equation}\label{eq:rules}
+(19,19),\ (31,31),\ (2,31),\ (1,31),\ (13,19),\ (1,1),\ (2,2),\ (8,19).
+\end{equation}
+Both fixed-rule correlations are affine in each edge parameter separately. Thus domination on all $2^7$ vertices suffices. It is crucial that the choice of rule precedes the draw of the edge indicators.
+
+Here are the full enumeration instructions. At a vertex let $\mathcal R$ be the subset of the seven masks (the five singletons and the two internal masks) that redraw. Write $u=3,v=28$ and use intersection and cardinality on the sets represented by masks. Form two lists
+\begin{align*}
+ \mathcal S &=\{s: |s\cap u|,|s\cap v|\text{ odd},
+   \ |s\cap e\cap u|,|s\cap e\cap v|\text{ even for all }e\in\mathcal R\},\\
+ \mathcal T &=\{s: |s|\text{ odd},\ |s\cap e|\text{ even for all }e\in\mathcal R\}.
+\end{align*}
+Let $w_j$ range over $0,2,8,10,16,18,24,26$ in order. Set $b_j=\sum_{s\in\mathcal S}(-1)^{|w_j\cap s|}$, and write $I_s$ for the indicator of $s\in\mathcal T$. For a majority mask $a$ define
+\[
+ d_a=\begin{cases}
+ 8I_a & |a|=1,\\
+ 4\big(\sum_{i\in a}I_{\{i\}}-I_a\big) & |a|=3,\\
+ 3\sum_{|s|=1}I_s-\sum_{|s|=3}I_s+3I_a & |a|=5 .
+ \end{cases}
+\]
+By character inversion $\sum_j b_j f_j$ is eight times the split correlation. The factor accounts for the four words per representative. Similarly $d_a$ is eight times the direct majority correlation, by expanding majority on one, three or five signs.
+
+For each of the 256 sign tables, take the first pair $(a,b)$ in~\eqref{eq:rules} for which $2\sum_j b_j f_j\le d_a+d_b$ at every one of the $3\cdot128$ vertices. The respective counts are
+\[
+ 208,\ 24,\ 9,\ 6,\ 4,\ 2,\ 2,\ 1 .
+\]
+They sum to 256. For a shorter verification group the vertices by their vector $(b_j)$. There are 23 vectors. For each pair keep the smallest right hand side in each group. The accompanying Lean proof checks the grouping inequalities and all table witnesses. A separate integer calculation checks the full enumeration both by these formulas and by summing over independent signs on the components left after deleting redraw edges. This proves domination by an admissible direct rule, hence by optimal direct decoding.
+\end{proof}
+
+The single-vote bound itself stops at four. Give the root three children of equal strength $t\in(0,1)$ and duplicate the first two by perfect edges. Extend the third by a perfect edge to the same depth. Observe both signs at each of the first two children via the two different questions, and $V_3$ at the third. Use $U_1V_1$ except when $U_1=U_2$ and $V_1=-V_2$, in which case use $U_1V_3$. By exchangeability the original decision contributes zero on this event. Conditional on the root being $(+,+)$, the expectation of $U_1$ times its event indicator is $(t-t^2)/2$ by expanding the indicator. The rule is equivariant, so its correlation is $t+(1-t)t^2/2>t$. At $t=1/2$ it succeeds with probability $25/32$, compared with $3/4$ for one direct answer and $27/32$ for all direct answers.
+
+Theorem~\ref{th:six} concerns success under the uniform prior and zero-one loss. It does not order these experiments for every decision problem. For instance, take two children with strength $1/2$, each with two perfect descendants. Put prior probability $9/10$ on agreement and split the mass of each product class equally. Two direct votes have likelihood ratio at most $9$ against agreement, giving optimal success $9/10$. With both signs available at each child, two identical states of negative product have likelihood ratio $(5^2+1)/2=13$ against agreement. Changing the prior decision on these two words alone improves success to $73/80$.
+
+\subsection{Independent finite checks}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrr}
+\toprule
+Number of splits & All report agreement & Right-turn parity\\
+\midrule
+1 & 0.933013 & 0.784057\\
+2 & 0.893099 & 0.761370\\
+3 & 0.872903 & 0.765749\\
+4 & 0.856928 & 0.766465\\
+\bottomrule
+\end{tabular}
+\caption{Optimal success probabilities on~\eqref{eq:edges} at $\theta=1$. The last split index is three plus the first column. All response strings are included. Values are rounded from double precision.}\label{tab:tiny}
+\end{table}
+
+Table~\ref{tab:tiny} shows why extrapolation from a short tree would be misleading. On a separate four-leaf full binary tree we also varied each of the six copy probabilities over $\{0,1/3,2/3,1\}$. Integer likelihood contrasts for all six balanced assignments on all 4096 instances give 1350 instances in which some assignments have zero advantage while others are informative. These are precisely the cases with two positive paths. No balanced assignment beats the direct rule on this grid, in agreement with Proposition~\ref{prop:small}. We obtained identical contrasts by a second calculation summing over the hidden states and pooling the complete outcomes by response. The likelihood recursion, an instance of phylogenetic pruning \citep{fel}, also reproduces Table~\ref{tab:tiny}. These calculations do not enter the asymptotic proof.
+
+The same recursion permits a small exhaustive check on the choice of questions. For a fixed assignment, start a leaf likelihood at one or zero according as the local state matches its reported bit or not. At each edge take the convex combination of this likelihood and its mean over the four states. Multiply the resulting conditional likelihoods at forks. At the root sum the two prior-weighted likelihoods in each product class and take the larger sum for every word. The sum of these maxima is the optimal success probability. This procedure can require exponentially many words. It gives $B$ after maximizing over the balanced assignments and subtracting $1/2$.
+
+In the six-terminal example of Theorem~\ref{th:six}, exactly eight of the twenty balanced assignments recover the three child states. The remaining twelve consist of four assignments with success probability $4/5$ and eight with probability $2/3$. These counts refer to assignments, with each success probability averaged over the entire observation law. With final strengths $999/1000$, exact rational evaluation gives probabilities rounding to $0.810556$ for the best split and $0.799867$ for direct reporting. In both examples the maximizing assignments remain exactly the same even when balance is dropped. This small calculation illustrates why the choice of a fixed assignment must be distinguished from optimal decoding once it is fixed.
+
+The results establish an existence guarantee for a known tree at each level. The question assignment in Theorem~\ref{th:main} may change with the level. We do not optimize over all local Boolean functions, estimate unknown channels, bound the first crossover depth in Table~\ref{tab:tiny}, or make a performance claim about learning systems. The model isolates a possible benefit of complementary measurements when evidence shares a source.
+
+\subsection{Proof dependencies and verification}
+It is useful to separate two steps in the answer to the original question. Starting with a positive capacity, we produce a one-bit experiment with positive advantage whenever the strongest path vanishes. This construction, including the estimates for random assignments, needs no external moment inequality. Starting instead with a positive advantage under complete observation, we need to infer a positive capacity. This second implication uses the quoted input. Table~\ref{tab:dependence} makes the distinction explicit.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll}
+\toprule
+Conclusion & Uses the external saving\\
+\midrule
+Both binary bounds for $D$ & No\\
+Lower bounds for $F,G,B$ in terms of $C,r$ & No\\
+Random-design lower bounds and failure estimates & No\\
+Upper bounds $F,G\lesssim\sqrt C$ & Yes\\
+Reliable path comparison & Upper bound only\\
+Rates for $J_n,B_n,F_n,G_n$ and random assignments & Upper bounds only\\
+Minimum size for strict reversal & No\\
+Oscillation example and direct failure & No\\
+\bottomrule
+\end{tabular}
+\caption{Logical dependence on the complete-experiment inequality. The oscillation example uses the capacity lower bound on its active tree and a direct coupling on its inactive branches.}\label{tab:dependence}
+\end{table}
+
+\paragraph{Verification and disclosure.}
+The Lean files construct the weak posterior experiment of Lemma~\ref{lem:coord} from the four possible tagged answers. They check the posterior recursions and moment estimates, including the separate recursion with the labels held fixed. The path decomposition, pruning, sampling bounds and binary-star calculation are used at explicit interfaces. In particular, the operational hypothesis for the deterministic lower bound says that the optimal balanced decoder dominates each of the constructed legal tests. Section~\ref{sec:pair} explains why this holds without revealing extra information.
+
+The finite certificate for Theorem~\ref{th:six} can be checked independently of all capacity estimates. The proof files verify the root rescaling, the masks, the majority expansions and the integer inequalities. For example the certificate selects one index of~\eqref{eq:rules} for a given eight-sign table, then verifies that index at every vertex. No maximization over decoders is performed after conditioning on the redraw pattern.
+
+This is a partial formalization. The probabilistic interpretation, the identifications between tree representations, the assembly of the tests and the elementary integral and infinite-tree arguments are given on paper. The external saving remains a hypothesis. The accompanying proof map lists the interfaces and the independent calculations.
+
+ OpenAI Codex was used for mathematical development, literature searches, code, formal verification and writing. This independent preprint has not undergone peer review.
+
+\clearpage
+\begin{thebibliography}{10}
+\bibitem[Clauser and Horne(1974)]{ch}
+John F. Clauser and Michael A. Horne.
+\href{https://doi.org/10.1103/PhysRevD.10.526}{Experimental consequences of objective local theories}.
+\emph{Physical Review D}, 10, 526--535, 1974.
+
+\bibitem[Evans et al.(2000)]{ekps}
+William Evans, Claire Kenyon, Yuval Peres, and Leonard J. Schulman.
+\href{https://doi.org/10.1214/aoap/1019487349}{Broadcasting on trees and the Ising model}.
+\emph{Annals of Applied Probability}, 10, 410--433, 2000.
+
+\bibitem[Evans and Speed(1993)]{es}
+Steven N. Evans and T. P. Speed.
+\href{https://doi.org/10.1214/aos/1176349030}{Invariants of some probability models used in phylogenetic inference}.
+\emph{Annals of Statistics}, 21, 355--377, 1993.
+
+\bibitem[Felsenstein(1981)]{fel}
+Joseph Felsenstein.
+\href{https://doi.org/10.1007/BF01734359}{Evolutionary trees from DNA sequences: A maximum likelihood approach}.
+\emph{Journal of Molecular Evolution}, 17, 368--376, 1981.
+
+\bibitem[Gu and Polyanskiy(2023)]{gp}
+Yuzhou Gu and Yury Polyanskiy.
+\href{https://proceedings.mlr.press/v195/gu23a.html}{Uniqueness of BP fixed point for the Potts model and applications to community detection}.
+\emph{Proceedings of Machine Learning Research}, 195, 837--884, 2023.
+\href{https://people.lids.mit.edu/yp/homepage/data/2023_colt_uniqbp.pdf}{Extended text, Appendix E}.
+
+\bibitem[Janson and Mossel(2004)]{jm}
+Svante Janson and Elchanan Mossel.
+\href{https://arxiv.org/abs/math/0406447}{Robust reconstruction on trees is determined by the second eigenvalue}.
+\emph{Annals of Probability}, 32, 2630--2649, 2004.
+
+\bibitem[Kang(2026)]{kang}
+Myeongjin Kang.
+\href{https://mathdb.com/pdf/2611.00119v1}{Weighted capacity for four-state reconstruction with variable edge channels}.
+\href{https://mathdb.com/abs/2611.00119}{MathDB 2611.00119v1}, 2026.
+\href{https://doi.org/10.5281/zenodo.23270742}{Original deposit}.
+
+\bibitem[K\"ulske and Rozikov(2017)]{kr}
+Christof K\"ulske and U.~A. Rozikov.
+\href{https://arxiv.org/abs/1403.5775}{Fuzzy transformations and extremality of Gibbs measures for the Potts model on a Cayley tree}.
+\href{https://doi.org/10.1002/rsa.20671}{\emph{Random Structures \& Algorithms}, 50, 636--678, 2017}.
+
+\bibitem[Long(2026)]{long}
+Christopher D. Long.
+\href{https://github.com/long-mathematics/openai-math-extensions/tree/2d01d694ca241523b8563eadbb46dae9d076c5d6/papers/01-heterogeneous-potts-capacity}{A sharp capacity criterion for heterogeneous four-state Potts broadcasting on trees}.
+Manuscript, October 11, 2026.
+
+\bibitem[OpenAI(2026a)]{threshold}
+OpenAI.
+\href{https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026/four-state-potts.pdf}{The reconstruction threshold for the ferromagnetic four-state Potts model}.
+Manuscript, October 5, 2026a.
+\href{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026/verification}{Verification material}.
+
+\bibitem[OpenAI(2026b)]{capacity}
+OpenAI.
+\href{https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-Capacity-Criterion-for-Four-State-Potts-Reconstruction-on-Trees-October-5-2026/four-state-capacity.pdf}{A capacity criterion for four-state Potts reconstruction on trees}.
+Manuscript, October 5, 2026b.
+\bibitem[Pemantle and Peres(2010)]{pp}
+Robin Pemantle and Yuval Peres.
+\href{https://arxiv.org/abs/math/0503137}{The critical Ising model on trees, concave recursions and nonlinear capacity}.
+\emph{Annals of Probability}, 38, 184--206, 2010.
+
+\bibitem[Shmalo(2026)]{shmalo}
+Yitzchak Shmalo.
+\href{https://github.com/yspennstate/potts-four-state-binary-tree}{The Kesten--Stigum bound is tight for the four-state Potts model on the binary tree}.
+\href{https://doi.org/10.5281/zenodo.24069888}{Preprint and verification code}, 2026.
+\end{thebibliography}
+\end{document}

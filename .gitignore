@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.olean.*
+lean/.lake/
+lean/lake-manifest.json
+paper/jmlr2e.sty
+paper/rebuilt.pdf
+paper/*.aux
+paper/*.log
+paper/*.out
